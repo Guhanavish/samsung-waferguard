@@ -1,0 +1,2867 @@
+{
+  "version": "1.0",
+  "scrap_cost_weights": {
+    "Scratch": 5,
+    "Donut": 4,
+    "Edge-Ring": 3,
+    "Center": 3,
+    "Loc": 2,
+    "Edge-Loc": 2,
+    "none": 1
+  },
+  "documents": [
+    {
+      "doc_id": "SOP-ETCH-114",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "Focus ring wear and edge uniformity limits",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-114.1",
+          "text": "Scope & signature criteria for Focus ring wear and edge uniformity limits. Signatures: Edge-Ring, Edge-Loc.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING",
+            "HOLD_LOTS"
+          ]
+        },
+        {
+          "section_id": "SOP-ETCH-114.3",
+          "text": "If edge etch-rate non-uniformity exceeds 4% or RF forward power std over 15 min exceeds 1.5% of setpoint, inspect focus ring and schedule dry clean once RF_HOURS > 350.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING",
+            "HOLD_LOTS"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0317"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-101",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "Plasma RF matching network reflected power threshold",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-101.1",
+          "text": "Scope & signature criteria for Plasma RF matching network reflected power threshold. Signatures: Edge-Ring, Edge-Loc.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_REFL_PWR_W",
+            "RF_FWD_PWR_W"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "CALIBRATION"
+          ]
+        },
+        {
+          "section_id": "SOP-ETCH-101.3",
+          "text": "Reflected power exceeding 25 W or 3-sigma drift indicates match-box drift or chamber polymer buildup affecting wafer rim uniformity.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_REFL_PWR_W",
+            "RF_FWD_PWR_W"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "CALIBRATION"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0102"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-108",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "Post-PM chamber seasoning and particle qualification",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-108.1",
+          "text": "Scope & signature criteria for Post-PM chamber seasoning and particle qualification. Signatures: Loc.",
+          "signatures": [
+            "Loc"
+          ],
+          "sensors": [
+            "CHMBR_PRESS_mTorr",
+            "THROTTLE_VALVE_POS_pct"
+          ],
+          "actions": [
+            "SEASONING",
+            "HOLD_LOTS"
+          ]
+        },
+        {
+          "section_id": "SOP-ETCH-108.3",
+          "text": "After WET_CLEAN or PART_SWAP, run seasoning wafers until pressure z-spikes fall below 2.5 sigma; unseasoned chambers cause local cluster particle fallout within 6 hours of PM end.",
+          "signatures": [
+            "Loc"
+          ],
+          "sensors": [
+            "CHMBR_PRESS_mTorr",
+            "THROTTLE_VALVE_POS_pct"
+          ],
+          "actions": [
+            "SEASONING",
+            "HOLD_LOTS"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0208"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-119",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "Electrostatic chuck helium backside cooling balance",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-119.1",
+          "text": "Scope & signature criteria for Electrostatic chuck helium backside cooling balance. Signatures: Edge-Loc, Edge-Ring.",
+          "signatures": [
+            "Edge-Loc",
+            "Edge-Ring"
+          ],
+          "sensors": [
+            "HE_BACKSIDE_PRESS_Torr",
+            "ESC_TEMP_C"
+          ],
+          "actions": [
+            "PART_SWAP",
+            "CALIBRATION"
+          ]
+        },
+        {
+          "section_id": "SOP-ETCH-119.3",
+          "text": "Helium backside pressure drift > 1.5 Torr alters wafer edge temperature and causes asymmetric Edge-Loc etch bias.",
+          "signatures": [
+            "Edge-Loc",
+            "Edge-Ring"
+          ],
+          "sensors": [
+            "HE_BACKSIDE_PRESS_Torr",
+            "ESC_TEMP_C"
+          ],
+          "actions": [
+            "PART_SWAP",
+            "CALIBRATION"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0319"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-201",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "Showerhead temperature uniformity and center film drift",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-201.1",
+          "text": "Scope & signature criteria for Showerhead temperature uniformity and center film drift. Signatures: Center.",
+          "signatures": [
+            "Center"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_SHOWERHEAD",
+            "HOLD_LOTS"
+          ]
+        },
+        {
+          "section_id": "SOP-CVD-201.3",
+          "text": "SHOWERHEAD_TEMP_C drift > 3.0 C or step shift after PM produces thick/thin center zone film defects visible as Center wafer signatures.",
+          "signatures": [
+            "Center"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_SHOWERHEAD",
+            "HOLD_LOTS"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0401"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-212",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD post-clean seasoning and pressure spike containment",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-212.1",
+          "text": "Scope & signature criteria for CVD post-clean seasoning and pressure spike containment. Signatures: Loc, Center.",
+          "signatures": [
+            "Loc",
+            "Center"
+          ],
+          "sensors": [
+            "CHMBR_PRESS_mTorr",
+            "SHOWERHEAD_TEMP_C"
+          ],
+          "actions": [
+            "SEASONING",
+            "WET_CLEAN",
+            "HOLD_LOTS"
+          ]
+        },
+        {
+          "section_id": "SOP-CVD-212.3",
+          "text": "Chamber pressure z-spikes > 3.0 sigma within 6 hours of PM completion indicate flaking deposit and local cluster (Loc) particle bursts.",
+          "signatures": [
+            "Loc",
+            "Center"
+          ],
+          "sensors": [
+            "CHMBR_PRESS_mTorr",
+            "SHOWERHEAD_TEMP_C"
+          ],
+          "actions": [
+            "SEASONING",
+            "WET_CLEAN",
+            "HOLD_LOTS"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0412"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-304",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "Bake-plate multi-zone temperature deviation (Donut control)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-304.1",
+          "text": "Scope & signature criteria for Bake-plate multi-zone temperature deviation (Donut control). Signatures: Donut.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "HOLD_LOTS",
+            "INSPECT_HOTPLATE"
+          ]
+        },
+        {
+          "section_id": "SOP-LITHO-304.3",
+          "text": "HOTPLATE_Z2_C deviating from Z1 and Z3 by more than 0.6 C causes mid-radius resist CD drift producing Donut failure patterns (r_hat 0.4-0.7).",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "HOLD_LOTS",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0504"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-311",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "Post-exposure bake edge-zone recovery protocol",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-311.1",
+          "text": "Scope & signature criteria for Post-exposure bake edge-zone recovery protocol. Signatures: Donut, Edge-Ring.",
+          "signatures": [
+            "Donut",
+            "Edge-Ring"
+          ],
+          "sensors": [
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION"
+          ]
+        },
+        {
+          "section_id": "SOP-LITHO-311.3",
+          "text": "Outer hotplate zone thermal lag after recipe changeover triggers radial resist loss; verify Z1-Z3 differential <= 0.4 C.",
+          "signatures": [
+            "Donut",
+            "Edge-Ring"
+          ],
+          "sensors": [
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0511"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-402",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP downforce excursion and linear scratch containment",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-402.1",
+          "text": "Scope & signature criteria for CMP downforce excursion and linear scratch containment. Signatures: Scratch.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C"
+          ],
+          "actions": [
+            "HOLD_LOTS",
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        },
+        {
+          "section_id": "SOP-CMP-402.3",
+          "text": "CMP_DOWNFORCE_psi spikes > 0.6 psi above 4.2 psi setpoint or pad glazing causes radial/chordal Scratch signatures (line-ness > 0.90). Hold lots and inspect CMP pad.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C"
+          ],
+          "actions": [
+            "HOLD_LOTS",
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0602"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-415",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "Wafer-handler robot arm vibration micro-scratch control",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-415.1",
+          "text": "Scope & signature criteria for Wafer-handler robot arm vibration micro-scratch control. Signatures: Scratch.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "ROBOT_ARM_VIB_g",
+            "CMP_DOWNFORCE_psi"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "HOLD_LOTS",
+            "INSPECT_ROBOT"
+          ]
+        },
+        {
+          "section_id": "SOP-CMP-415.3",
+          "text": "ROBOT_ARM_VIB_g bursts exceeding 0.16 g during transfer create linear back-to-edge Scratch lines; recalibrate end-effector and hold suspect lots.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "ROBOT_ARM_VIB_g",
+            "CMP_DOWNFORCE_psi"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "HOLD_LOTS",
+            "INSPECT_ROBOT"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0615"
+      ]
+    },
+    {
+      "doc_id": "SOP-INSP-501",
+      "doc_type": "SOP",
+      "module": "INSP",
+      "title": "Detection tool boundary rule (INSP/METRO/TEST non-causality)",
+      "sections": [
+        {
+          "section_id": "SOP-INSP-501.1",
+          "text": "Scope & signature criteria for Detection tool boundary rule (INSP/METRO/TEST non-causality). Signatures: Edge-Ring, Center, Donut, Scratch, Loc, Edge-Loc.",
+          "signatures": [
+            "Edge-Ring",
+            "Center",
+            "Donut",
+            "Scratch",
+            "Loc",
+            "Edge-Loc"
+          ],
+          "sensors": [],
+          "actions": [
+            "MONITOR"
+          ]
+        },
+        {
+          "section_id": "SOP-INSP-501.3",
+          "text": "Inline optical inspection (INSP), metrology (METRO), and electrical wafer sort (TEST) tools detect spatial defects but are excluded as process root causes.",
+          "signatures": [
+            "Edge-Ring",
+            "Center",
+            "Donut",
+            "Scratch",
+            "Loc",
+            "Edge-Loc"
+          ],
+          "sensors": [],
+          "actions": [
+            "MONITOR"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "SOP-QUAL-601",
+      "doc_type": "SOP",
+      "module": "QUALITY",
+      "title": "Zero-day novel pattern escalation and scrap-cost priority",
+      "sections": [
+        {
+          "section_id": "SOP-QUAL-601.1",
+          "text": "Scope & signature criteria for Zero-day novel pattern escalation and scrap-cost priority. Signatures: Near-full, Random.",
+          "signatures": [
+            "Near-full",
+            "Random"
+          ],
+          "sensors": [],
+          "actions": [
+            "HOLD_LOTS",
+            "ENGINEER_REVIEW"
+          ]
+        },
+        {
+          "section_id": "SOP-QUAL-601.3",
+          "text": "When autoencoder MSE + Mahalanobis novelty breaches BH-FDR q=0.05 (Near-full, Random, or unseen), route to NOVEL review without forcing a known class. Scrap weights: Scratch=5, Donut=4, Edge-Ring=3, Center=3, Loc=2, Edge-Loc=2, none=1.",
+          "signatures": [
+            "Near-full",
+            "Random"
+          ],
+          "sensors": [],
+          "actions": [
+            "HOLD_LOTS",
+            "ENGINEER_REVIEW"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "SOP-ETCH-700",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #700 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-700.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0300"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-701",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #701 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-701.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0301"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-702",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #702 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-702.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0302"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-703",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #703 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-703.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0303"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-704",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #704 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-704.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0304"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-705",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #705 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-705.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0305"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-706",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #706 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-706.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0306"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-707",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #707 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-707.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0307"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-708",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #708 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-708.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0308"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-709",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #709 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-709.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0309"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-710",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #710 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-710.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0310"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-711",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #711 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-711.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0311"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-712",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #712 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-712.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0312"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-713",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #713 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-713.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0313"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-714",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #714 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-714.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0314"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-715",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #715 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-715.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0315"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-716",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #716 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-716.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0316"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-717",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #717 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-717.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0317"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-718",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #718 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-718.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0318"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-719",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #719 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-719.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0319"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-720",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #720 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-720.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0320"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-721",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #721 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-721.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0321"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-722",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #722 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-722.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0322"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-723",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #723 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-723.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0323"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-724",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #724 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-724.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0324"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-725",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #725 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-725.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0325"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-726",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #726 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-726.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0326"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-727",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #727 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-727.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0327"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-728",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #728 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-728.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0328"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-729",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #729 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-729.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0329"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-730",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #730 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-730.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0330"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-731",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #731 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-731.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0331"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-732",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #732 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-732.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0332"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-733",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #733 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-733.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0333"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-734",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #734 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-734.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0334"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-735",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #735 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-735.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0335"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-736",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #736 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-736.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0336"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-737",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #737 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-737.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0337"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-738",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #738 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-738.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0338"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-739",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #739 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-739.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0300"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-740",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #740 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-740.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0301"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-741",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #741 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-741.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0302"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-742",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #742 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-742.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0303"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-743",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #743 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-743.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0304"
+      ]
+    },
+    {
+      "doc_id": "SOP-ETCH-744",
+      "doc_type": "SOP",
+      "module": "ETCH",
+      "title": "ETCH process control procedure #744 (Edge-Ring prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-ETCH-744.1",
+          "text": "Standard control limit for ETCH chamber monitoring RF_FWD_PWR_W, RF_REFL_PWR_W, RF_HOURS, GAS_CF4_sccm. Elevated cohort lift (>2.0x) on Edge-Ring paired with >2.5 sigma drift warrants DRY_CLEAN, INSPECT_FOCUS_RING pending engineer approval.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0305"
+      ]
+    },
+    {
+      "doc_id": "SOP-CVD-745",
+      "doc_type": "SOP",
+      "module": "CVD",
+      "title": "CVD process control procedure #745 (Center prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CVD-745.1",
+          "text": "Standard control limit for CVD chamber monitoring SHOWERHEAD_TEMP_C, CHMBR_PRESS_mTorr. Elevated cohort lift (>2.0x) on Center paired with >2.5 sigma drift warrants CALIBRATION, SEASONING pending engineer approval.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0306"
+      ]
+    },
+    {
+      "doc_id": "SOP-LITHO-746",
+      "doc_type": "SOP",
+      "module": "LITHO",
+      "title": "LITHO process control procedure #746 (Donut prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-LITHO-746.1",
+          "text": "Standard control limit for LITHO chamber monitoring HOTPLATE_Z1_C, HOTPLATE_Z2_C, HOTPLATE_Z3_C. Elevated cohort lift (>2.0x) on Donut paired with >2.5 sigma drift warrants CALIBRATION, INSPECT_HOTPLATE pending engineer approval.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0307"
+      ]
+    },
+    {
+      "doc_id": "SOP-CMP-747",
+      "doc_type": "SOP",
+      "module": "CMP",
+      "title": "CMP process control procedure #747 (Scratch prevention)",
+      "sections": [
+        {
+          "section_id": "SOP-CMP-747.1",
+          "text": "Standard control limit for CMP chamber monitoring CMP_DOWNFORCE_psi, CMP_PAD_TEMP_C, ROBOT_ARM_VIB_g. Elevated cohort lift (>2.0x) on Scratch paired with >2.5 sigma drift warrants INSPECT_CMP_PAD, PART_SWAP pending engineer approval.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": [
+        "8D-2025-0308"
+      ]
+    },
+    {
+      "doc_id": "8D-2025-0317",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Report: Poly Etch ETCH-07B Edge-Ring Excursion from Worn Focus Ring",
+      "sections": [
+        {
+          "section_id": "8D-2025-0317.D4",
+          "text": "Root cause confirmed on ETCH-07B at 412 RF_HOURS since wet clean: RF_FWD_PWR_W 15-min CV reached 3.4 sigma with 4.2x cohort Edge-Ring lift across 11 lots. Competing CVD and CMP cohorts were normal (1.0x) and falsified. Focus ring replacement and dry clean restored edge yield.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_HOURS"
+          ],
+          "actions": [
+            "HOLD_LOTS",
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": [
+        "SOP-ETCH-114"
+      ]
+    },
+    {
+      "doc_id": "8D-2025-0300",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-01A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0300.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-01A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0301",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-02B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0301.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-02B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0302",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-03A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0302.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-03A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0303",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-04B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0303.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-04B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0304",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-05A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0304.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-05A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0305",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-06B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0305.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-06B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0306",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-01A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0306.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-01A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0307",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-02B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0307.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-02B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0308",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-03A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0308.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-03A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0309",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-04B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0309.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-04B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0310",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-05A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0310.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-05A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0311",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-06B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0311.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-06B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0312",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-01A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0312.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-01A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0313",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-02B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0313.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-02B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0314",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-03A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0314.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-03A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0315",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-04B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0315.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-04B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0316",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-05A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0316.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-05A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0367",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-06B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0367.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-06B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0318",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-01A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0318.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-01A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0319",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-02B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0319.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-02B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0320",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-03A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0320.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-03A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0321",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-04B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0321.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-04B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0322",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-05A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0322.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-05A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0323",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-06B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0323.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-06B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0324",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-01A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0324.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-01A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0325",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-02B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0325.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-02B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0326",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-03A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0326.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-03A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0327",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-04B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0327.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-04B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0328",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-05A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0328.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-05A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0329",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-06B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0329.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-06B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0330",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-01A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0330.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-01A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0331",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-02B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0331.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-02B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0332",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-03A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0332.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-03A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0333",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-04B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0333.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-04B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0334",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-05A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0334.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-05A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0335",
+      "doc_type": "8D",
+      "module": "CMP",
+      "title": "8D Historical Excursion: CMP-06B Scratch root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0335.D4",
+          "text": "Confirmed Scratch excursion traced to upstream CMP-06B. Primary sensor CMP_DOWNFORCE_psi drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: INSPECT_CMP_PAD, PART_SWAP.",
+          "signatures": [
+            "Scratch"
+          ],
+          "sensors": [
+            "CMP_DOWNFORCE_psi",
+            "CMP_PAD_TEMP_C",
+            "ROBOT_ARM_VIB_g"
+          ],
+          "actions": [
+            "INSPECT_CMP_PAD",
+            "PART_SWAP"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0336",
+      "doc_type": "8D",
+      "module": "ETCH",
+      "title": "8D Historical Excursion: ETCH-01A Edge-Ring root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0336.D4",
+          "text": "Confirmed Edge-Ring excursion traced to upstream ETCH-01A. Primary sensor RF_FWD_PWR_W drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: DRY_CLEAN, INSPECT_FOCUS_RING.",
+          "signatures": [
+            "Edge-Ring",
+            "Edge-Loc"
+          ],
+          "sensors": [
+            "RF_FWD_PWR_W",
+            "RF_REFL_PWR_W",
+            "RF_HOURS",
+            "GAS_CF4_sccm"
+          ],
+          "actions": [
+            "DRY_CLEAN",
+            "INSPECT_FOCUS_RING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0337",
+      "doc_type": "8D",
+      "module": "CVD",
+      "title": "8D Historical Excursion: CVD-02B Center root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0337.D4",
+          "text": "Confirmed Center excursion traced to upstream CVD-02B. Primary sensor SHOWERHEAD_TEMP_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, SEASONING.",
+          "signatures": [
+            "Center",
+            "Loc"
+          ],
+          "sensors": [
+            "SHOWERHEAD_TEMP_C",
+            "CHMBR_PRESS_mTorr"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "SEASONING"
+          ]
+        }
+      ],
+      "related_8d": []
+    },
+    {
+      "doc_id": "8D-2025-0338",
+      "doc_type": "8D",
+      "module": "LITHO",
+      "title": "8D Historical Excursion: LITHO-03A Donut root-cause containment",
+      "sections": [
+        {
+          "section_id": "8D-2025-0338.D4",
+          "text": "Confirmed Donut excursion traced to upstream LITHO-03A. Primary sensor HOTPLATE_Z1_C drifted > 3.0 sigma across a 4-hour cohort window. Downstream inspection tools were excluded and competing chambers falsified. Corrective actions: CALIBRATION, INSPECT_HOTPLATE.",
+          "signatures": [
+            "Donut"
+          ],
+          "sensors": [
+            "HOTPLATE_Z1_C",
+            "HOTPLATE_Z2_C",
+            "HOTPLATE_Z3_C"
+          ],
+          "actions": [
+            "CALIBRATION",
+            "INSPECT_HOTPLATE"
+          ]
+        }
+      ],
+      "related_8d": []
+    }
+  ]
+}

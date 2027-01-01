@@ -1,0 +1,95 @@
+# Fixed mapping of 14 well-populated SECOM columns -> physical fab chamber sensors
+# Used deterministically by waferguard/data/fab_context.py (PRD Section 4.4)
+seed: 2026
+sample_interval_s: 10
+sensors:
+  RF_FWD_PWR_W:
+    secom_col: 0
+    unit: W
+    setpoint: 850.0
+    std: 8.5
+    module: ETCH
+  RF_REFL_PWR_W:
+    secom_col: 1
+    unit: W
+    setpoint: 12.0
+    std: 1.8
+    module: ETCH
+  CHMBR_PRESS_mTorr:
+    secom_col: 2
+    unit: mTorr
+    setpoint: 45.0
+    std: 0.9
+    module: ETCH
+  THROTTLE_VALVE_POS_pct:
+    secom_col: 3
+    unit: pct
+    setpoint: 52.0
+    std: 1.5
+    module: ETCH
+  ESC_TEMP_C:
+    secom_col: 4
+    unit: C
+    setpoint: 60.0
+    std: 0.35
+    module: ETCH
+  HE_BACKSIDE_PRESS_Torr:
+    secom_col: 6
+    unit: Torr
+    setpoint: 10.0
+    std: 0.25
+    module: ETCH
+  GAS_CF4_sccm:
+    secom_col: 7
+    unit: sccm
+    setpoint: 120.0
+    std: 1.8
+    module: ETCH
+  GAS_O2_sccm:
+    secom_col: 8
+    unit: sccm
+    setpoint: 35.0
+    std: 0.7
+    module: ETCH
+  SHOWERHEAD_TEMP_C:
+    secom_col: 9
+    unit: C
+    setpoint: 380.0
+    std: 1.2
+    module: CVD
+  HOTPLATE_Z1_C:
+    secom_col: 10
+    unit: C
+    setpoint: 115.0
+    std: 0.15
+    module: LITHO
+  HOTPLATE_Z2_C:
+    secom_col: 11
+    unit: C
+    setpoint: 115.0
+    std: 0.15
+    module: LITHO
+  HOTPLATE_Z3_C:
+    secom_col: 12
+    unit: C
+    setpoint: 115.0
+    std: 0.15
+    module: LITHO
+  CMP_DOWNFORCE_psi:
+    secom_col: 14
+    unit: psi
+    setpoint: 4.2
+    std: 0.12
+    module: CMP
+  CMP_PAD_TEMP_C:
+    secom_col: 15
+    unit: C
+    setpoint: 42.0
+    std: 0.6
+    module: CMP
+  ROBOT_ARM_VIB_g:
+    secom_col: 16
+    unit: g
+    setpoint: 0.08
+    std: 0.015
+    module: CMP

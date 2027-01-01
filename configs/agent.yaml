@@ -1,0 +1,10 @@
+max_loops: 4
+min_hypotheses: 2
+min_falsified: 1
+excluded_root_cause_modules:
+  - INSP
+  - METRO
+  - TEST
+rag_top_k: 4
+circuit_breaker_failures: 3
+circuit_breaker_recovery_s: 30

@@ -1,0 +1,29 @@
+seed: 2026
+image_size: 64
+in_channels: 3
+num_known_classes: 7
+known_classes:
+  - Center
+  - Donut
+  - Edge-Loc
+  - Edge-Ring
+  - Loc
+  - Scratch
+  - none
+zero_day_classes:
+  - Near-full
+  - Random
+scrap_cost_weights:
+  Scratch: 5
+  Donut: 4
+  Edge-Ring: 3
+  Center: 3
+  Loc: 2
+  Edge-Loc: 2
+  none: 1
+batch_size: 256
+epochs: 35
+lr: 0.001
+focal_gamma: 2.0
+lambda_recon: 0.5
+lambda_severity: 0.25

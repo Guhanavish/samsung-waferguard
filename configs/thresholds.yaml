@@ -1,0 +1,11 @@
+novelty:
+  fdr_q: 0.05
+  mahalanobis_shrinkage: 0.001
+  percentile_candidates: [98.0, 99.0, 99.5]
+  k_sigma_candidates: [2.0, 3.0, 4.0]
+telemetry:
+  merge_asof_tolerance_s: 30
+  skew_search_min_s: -120
+  skew_search_max_s: 120
+  ffill_limit_s: 30
+  cohort_window_h: 4
