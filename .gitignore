@@ -18,6 +18,9 @@ data/processed/*
 !data/processed/.gitkeep
 artifacts/models/*
 !artifacts/models/.gitkeep
+!artifacts/models/promoted.json
+!artifacts/models/v1/
+!artifacts/models/v1/*.json
 artifacts/index/*
 !artifacts/index/.gitkeep
 artifacts/audit/*.jsonl

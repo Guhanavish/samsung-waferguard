@@ -1,0 +1,50 @@
+{"query_id": "SOPQ-001", "query": "focus ring wear edge uniformity RF forward power 350 RF_HOURS", "expected_docs": ["SOP-ETCH-114"], "module": "ETCH"}
+{"query_id": "SOPQ-002", "query": "Edge-Ring etch rate non-uniformity dry clean inspect focus ring", "expected_docs": ["SOP-ETCH-114"], "module": "ETCH"}
+{"query_id": "SOPQ-003", "query": "plasma RF matching network reflected power threshold 25 W", "expected_docs": ["SOP-ETCH-101"], "module": "ETCH"}
+{"query_id": "SOPQ-004", "query": "RF_REFL_PWR_W 3-sigma drift match-box polymer buildup", "expected_docs": ["SOP-ETCH-101"], "module": "ETCH"}
+{"query_id": "SOPQ-005", "query": "post-PM chamber seasoning particle qualification Loc cluster", "expected_docs": ["SOP-ETCH-108"], "module": "ETCH"}
+{"query_id": "SOPQ-006", "query": "unseasoned etch chamber pressure z-spikes within 6 hours PM", "expected_docs": ["SOP-ETCH-108"], "module": "ETCH"}
+{"query_id": "SOPQ-007", "query": "electrostatic chuck helium backside cooling balance Edge-Loc", "expected_docs": ["SOP-ETCH-119"], "module": "ETCH"}
+{"query_id": "SOPQ-008", "query": "HE_BACKSIDE_PRESS_Torr ESC_TEMP_C asymmetric etch bias", "expected_docs": ["SOP-ETCH-119"], "module": "ETCH"}
+{"query_id": "SOPQ-009", "query": "CVD showerhead temperature uniformity Center film drift", "expected_docs": ["SOP-CVD-201"], "module": "CVD"}
+{"query_id": "SOPQ-010", "query": "SHOWERHEAD_TEMP_C drift 3 C thick thin center zone", "expected_docs": ["SOP-CVD-201"], "module": "CVD"}
+{"query_id": "SOPQ-011", "query": "CVD post-clean seasoning pressure spike Loc particle burst", "expected_docs": ["SOP-CVD-212"], "module": "CVD"}
+{"query_id": "SOPQ-012", "query": "flaking deposit CHMBR_PRESS_mTorr z-spikes 6 hours PM CVD", "expected_docs": ["SOP-CVD-212"], "module": "CVD"}
+{"query_id": "SOPQ-013", "query": "bake-plate multi-zone temperature deviation Donut control", "expected_docs": ["SOP-LITHO-304"], "module": "LITHO"}
+{"query_id": "SOPQ-014", "query": "HOTPLATE_Z2_C deviating Z1 Z3 0.6 C mid-radius Donut", "expected_docs": ["SOP-LITHO-304"], "module": "LITHO"}
+{"query_id": "SOPQ-015", "query": "post-exposure bake edge-zone recovery Z1 Z3 differential", "expected_docs": ["SOP-LITHO-311"], "module": "LITHO"}
+{"query_id": "SOPQ-016", "query": "outer hotplate zone thermal lag radial resist loss", "expected_docs": ["SOP-LITHO-311"], "module": "LITHO"}
+{"query_id": "SOPQ-017", "query": "CMP downforce excursion linear scratch containment 4.2 psi", "expected_docs": ["SOP-CMP-402"], "module": "CMP"}
+{"query_id": "SOPQ-018", "query": "CMP_DOWNFORCE_psi spikes pad glazing line-ness 0.90 Scratch", "expected_docs": ["SOP-CMP-402"], "module": "CMP"}
+{"query_id": "SOPQ-019", "query": "wafer-handler robot arm vibration micro-scratch control", "expected_docs": ["SOP-CMP-415"], "module": "CMP"}
+{"query_id": "SOPQ-020", "query": "ROBOT_ARM_VIB_g bursts 0.16 g end-effector Scratch lines", "expected_docs": ["SOP-CMP-415"], "module": "CMP"}
+{"query_id": "SOPQ-021", "query": "detection tool boundary rule INSP METRO TEST non-causality", "expected_docs": ["SOP-INSP-501"], "module": "INSP"}
+{"query_id": "SOPQ-022", "query": "inline optical inspection excluded process root causes", "expected_docs": ["SOP-INSP-501"], "module": "INSP"}
+{"query_id": "SOPQ-023", "query": "zero-day novel pattern escalation Near-full Random BH-FDR", "expected_docs": ["SOP-QUAL-601"], "module": "QUALITY"}
+{"query_id": "SOPQ-024", "query": "scrap-cost priority weights Scratch 5 Donut 4 Edge-Ring 3", "expected_docs": ["SOP-QUAL-601"], "module": "QUALITY"}
+{"query_id": "SOPQ-025", "query": "8D poly etch ETCH-07B Edge-Ring worn focus ring 412 RF_HOURS", "expected_docs": ["8D-2025-0317"], "module": "ETCH"}
+{"query_id": "SOPQ-026", "query": "similar 8D report RF_FWD_PWR_W 3.4 sigma 4.2x lift ETCH-07B", "expected_docs": ["8D-2025-0317"], "module": "ETCH"}
+{"query_id": "SOPQ-027", "query": "ETCH process control procedure #700 Edge-Ring prevention", "expected_docs": ["SOP-ETCH-700"], "module": "ETCH"}
+{"query_id": "SOPQ-028", "query": "CVD process control procedure #701 Center prevention", "expected_docs": ["SOP-CVD-701"], "module": "CVD"}
+{"query_id": "SOPQ-029", "query": "LITHO process control procedure #702 Donut prevention", "expected_docs": ["SOP-LITHO-702"], "module": "LITHO"}
+{"query_id": "SOPQ-030", "query": "CMP process control procedure #703 Scratch prevention", "expected_docs": ["SOP-CMP-703"], "module": "CMP"}
+{"query_id": "SOPQ-031", "query": "ETCH process control procedure #704 GAS_CF4_sccm", "expected_docs": ["SOP-ETCH-704"], "module": "ETCH"}
+{"query_id": "SOPQ-032", "query": "CVD process control procedure #705 SHOWERHEAD_TEMP_C", "expected_docs": ["SOP-CVD-705"], "module": "CVD"}
+{"query_id": "SOPQ-033", "query": "LITHO process control procedure #706 HOTPLATE_Z2_C", "expected_docs": ["SOP-LITHO-706"], "module": "LITHO"}
+{"query_id": "SOPQ-034", "query": "CMP process control procedure #707 CMP_PAD_TEMP_C", "expected_docs": ["SOP-CMP-707"], "module": "CMP"}
+{"query_id": "SOPQ-035", "query": "ETCH process control procedure #708 RF_HOURS", "expected_docs": ["SOP-ETCH-708"], "module": "ETCH"}
+{"query_id": "SOPQ-036", "query": "CVD process control procedure #709 CHMBR_PRESS_mTorr", "expected_docs": ["SOP-CVD-709"], "module": "CVD"}
+{"query_id": "SOPQ-037", "query": "LITHO process control procedure #710 Donut", "expected_docs": ["SOP-LITHO-710"], "module": "LITHO"}
+{"query_id": "SOPQ-038", "query": "CMP process control procedure #711 ROBOT_ARM_VIB_g", "expected_docs": ["SOP-CMP-711"], "module": "CMP"}
+{"query_id": "SOPQ-039", "query": "8D-2025-0300 ETCH-01A Edge-Ring root-cause containment", "expected_docs": ["8D-2025-0300"], "module": "ETCH"}
+{"query_id": "SOPQ-040", "query": "8D-2025-0301 CVD-02B Center root-cause containment", "expected_docs": ["8D-2025-0301"], "module": "CVD"}
+{"query_id": "SOPQ-041", "query": "8D-2025-0302 LITHO-03A Donut root-cause containment", "expected_docs": ["8D-2025-0302"], "module": "LITHO"}
+{"query_id": "SOPQ-042", "query": "8D-2025-0303 CMP-04B Scratch root-cause containment", "expected_docs": ["8D-2025-0303"], "module": "CMP"}
+{"query_id": "SOPQ-043", "query": "8D-2025-0304 ETCH-05A Edge-Ring root-cause containment", "expected_docs": ["8D-2025-0304"], "module": "ETCH"}
+{"query_id": "SOPQ-044", "query": "8D-2025-0305 CVD-06B Center root-cause containment", "expected_docs": ["8D-2025-0305"], "module": "CVD"}
+{"query_id": "SOPQ-045", "query": "8D-2025-0306 LITHO-01A Donut root-cause containment", "expected_docs": ["8D-2025-0306"], "module": "LITHO"}
+{"query_id": "SOPQ-046", "query": "8D-2025-0307 CMP-02B Scratch root-cause containment", "expected_docs": ["8D-2025-0307"], "module": "CMP"}
+{"query_id": "SOPQ-047", "query": "8D-2025-0308 ETCH-03A Edge-Ring root-cause containment", "expected_docs": ["8D-2025-0308"], "module": "ETCH"}
+{"query_id": "SOPQ-048", "query": "8D-2025-0309 CVD-04B Center root-cause containment", "expected_docs": ["8D-2025-0309"], "module": "CVD"}
+{"query_id": "SOPQ-049", "query": "8D-2025-0310 LITHO-05A Donut root-cause containment", "expected_docs": ["8D-2025-0310"], "module": "LITHO"}
+{"query_id": "SOPQ-050", "query": "8D-2025-0311 CMP-06B Scratch root-cause containment", "expected_docs": ["8D-2025-0311"], "module": "CMP"}

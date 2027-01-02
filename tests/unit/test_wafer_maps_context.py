@@ -9,10 +9,10 @@ from pathlib import Path
 import numpy as np
 
 from waferguard.config import ROOT_DIR
-from waferguard.data.loaders import read_table
 from waferguard.data.wafer_maps import iter_wafer_batches
 from waferguard.features.cohort import query_chamber_cohort_sync
 from waferguard.features.pipeline import run_week1_pipeline
+from waferguard.data.loaders import read_table
 
 
 class TestWaferMapsContextAndPipeline(unittest.TestCase):
@@ -59,7 +59,9 @@ class TestWaferMapsContextAndPipeline(unittest.TestCase):
             # Verify cohort query runs cleanly on generated tables
             lots_df = read_table(proc / "wafer_lots.parquet")
             rte_df = read_table(proc / "tool_routing_steps.parquet")
-            tel_part = read_table(proc / "chamber_telemetry/chamber_id=ETCH-07B/part-0.parquet")
+            tel_part = read_table(
+                proc / "chamber_telemetry/chamber_id=ETCH-07B/part-0.parquet"
+            )
             tel_part["chamber_id"] = "ETCH-07B"
             c_stats = query_chamber_cohort_sync(
                 chamber_id="ETCH-07B",

@@ -46,7 +46,7 @@ def _precompute_radial_grid(size: int = TARGET_SIZE) -> npt.NDArray[np.uint8]:
     c = (size - 1) / 2.0
     r = np.sqrt((xx - c) ** 2 + (c - yy) ** 2)
     r_hat = np.clip(r / max(c, 1e-6), 0.0, 1.0)
-    return np.asarray(np.rint(r_hat * 255.0), dtype=np.uint8)
+    return np.rint(r_hat * 255.0).astype(np.uint8)
 
 
 _RADIAL_GRID_64 = _precompute_radial_grid(TARGET_SIZE)
@@ -165,7 +165,7 @@ def build_wafer_memmap(
     processed_dir.mkdir(parents=True, exist_ok=True)
     n_wafers = len(wm_df)
     memmap_path = processed_dir / "wafer_maps.npy"
-    mm = np.lib.format.open_memmap(  # type: ignore[no-untyped-call]
+    mm = np.lib.format.open_memmap(
         memmap_path, mode="w+", dtype=np.uint8, shape=(n_wafers, 3, TARGET_SIZE, TARGET_SIZE)
     )
 

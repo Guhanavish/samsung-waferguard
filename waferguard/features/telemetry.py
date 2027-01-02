@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -126,8 +127,8 @@ def compute_telemetry_features(
         tolerance=pd.Timedelta(days=30),
     )
     delta_h = (
-        tel_with_pm["ts_aligned"] - tel_with_pm["last_pm_end_ts"]
-    ).dt.total_seconds() / 3600.0
+        (tel_with_pm["ts_aligned"] - tel_with_pm["last_pm_end_ts"]).dt.total_seconds() / 3600.0
+    )
     tel_with_pm["hours_since_pm"] = delta_h.astype(np.float32)
 
     # Align routing steps to chamber telemetry with merge_asof(by='chamber_id', tolerance=30s)
@@ -204,8 +205,7 @@ def compute_telemetry_features(
     # 16 core sensors x 3 aggregations (mean, std, max) = 48 features!
     agg_spec: dict[str, list[str]] = {s: ["mean", "std", "max"] for s in present_sensors}
     lot_sensor = merged_full.groupby("lot_id", observed=True).agg(agg_spec)
-    multi_cols = list(lot_sensor.columns)
-    lot_sensor.columns = [f"{multi_cols[i][0]}_{multi_cols[i][1]}" for i in range(len(multi_cols))]
+    lot_sensor.columns = [f"{col}_{stat}" for col, stat in lot_sensor.columns]
     lot_sensor = lot_sensor.reset_index()
 
     # Fill std NaN (single step) with 0.0 and ensure exact 48 float32 feature columns

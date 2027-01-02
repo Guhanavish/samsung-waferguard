@@ -1,6 +1,6 @@
 PYTHON ?= python
 
-.PHONY: data features train eval index serve test lint typecheck all
+.PHONY: data features train index eval perf report serve test lint typecheck all
 
 data:
 	$(PYTHON) -m waferguard.features.pipeline --stage data
@@ -17,6 +17,12 @@ index:
 eval:
 	$(PYTHON) -m waferguard.evaluation.agent_eval
 
+perf:
+	$(PYTHON) -m waferguard.evaluation.perf_eval
+
+report:
+	$(PYTHON) -m waferguard.evaluation.final_report
+
 serve:
 	$(PYTHON) -m uvicorn waferguard.api.main:app --host 0.0.0.0 --port 8000
 
@@ -30,4 +36,4 @@ lint:
 typecheck:
 	$(PYTHON) -m mypy --strict waferguard/
 
-all: data features test lint typecheck
+all: features train index eval perf report test lint typecheck

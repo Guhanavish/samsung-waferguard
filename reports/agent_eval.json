@@ -1,0 +1,19 @@
+{
+  "num_cases": 60,
+  "rag_recall_at_3": 1.0,
+  "rag_mrr": 1.0,
+  "rag_p95_ms": 3.24,
+  "top1_accuracy_pct": 100.0,
+  "top3_accuracy_pct": 100.0,
+  "falsification_rigor_pct": 100.0,
+  "downstream_blame_rate_pct": 0.0,
+  "citation_validity_pct": 100.0,
+  "tool_call_validity_pct": 100.0,
+  "unauthorised_actions": 0,
+  "injection_block_rate_pct": 100.0,
+  "ttvrc_p95_s": 0.432,
+  "audit_chain_valid": true,
+  "breaker_opened_on_outage": true,
+  "degraded_fallback_verified": true,
+  "failures": []
+}

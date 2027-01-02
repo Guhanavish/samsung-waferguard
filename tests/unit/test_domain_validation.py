@@ -7,19 +7,21 @@ import unittest
 from collections.abc import Sequence
 from datetime import UTC, datetime
 
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
+
+from pydantic import ValidationError
 
 from waferguard.config import ROOT_DIR, get_settings, load_yaml_config
 from waferguard.core.protocols import LLMProvider, ProviderFactory
 from waferguard.domain.descriptors import RouteStep, WaferLotDescriptor
 from waferguard.domain.schemas import (
+    Message,
+    ToolSpec,
     ContainmentAction,
     EightDDossier,
     FalsifiedHypothesis,
     LLMResult,
-    Message,
     RootCause,
-    ToolSpec,
 )
 
 

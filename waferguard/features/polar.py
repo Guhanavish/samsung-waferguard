@@ -150,32 +150,36 @@ class RadialDensityExtractor:
         n = int(maps.shape[0])
         h, w = int(maps.shape[2]), int(maps.shape[3])
         r, _theta, _r_hat = polar_coordinates(h, w)
+        r32 = np.asarray(r, dtype=np.float32)[None, :, :]
 
         pass_m = maps[:, 0] > 0
         fail_m = maps[:, 1] > 0
         die_m = pass_m | fail_m
 
-        # Per-wafer r_max across valid dies (vectorised across entire batch)
-        r_masked = np.where(die_m, r[None, :, :], 0.0)
-        r_max = np.maximum(r_masked.max(axis=(1, 2)), 1e-12)
-        r_hat = r[None, :, :] / r_max[:, None, None]
-        bin_idx = np.clip(np.floor(r_hat * N_RADIAL_BINS).astype(np.int64), 0, N_RADIAL_BINS - 1)
+        # Per-wafer r_max across valid dies (vectorised across entire batch,
+        # float32/int16 to keep peak memory bounded across 16 ProcessPool workers)
+        r_masked = np.where(die_m, r32, np.float32(0.0))
+        r_max = np.maximum(r_masked.max(axis=(1, 2)), np.float32(1e-12))
+        r_hat = r32 / r_max[:, None, None]
+        bin_idx = np.clip(
+            np.floor(r_hat * N_RADIAL_BINS).astype(np.int16), 0, N_RADIAL_BINS - 1
+        )
 
         out = np.zeros((n, N_RADIAL_BINS), dtype=np.float32)
         for k in range(N_RADIAL_BINS):
             in_bin = bin_idx == k
-            d_cnt = (die_m & in_bin).sum(axis=(1, 2)).astype(np.float64)
-            f_cnt = (fail_m & in_bin).sum(axis=(1, 2)).astype(np.float64)
+            d_cnt = np.count_nonzero(die_m & in_bin, axis=(1, 2)).astype(np.float64)
+            f_cnt = np.count_nonzero(fail_m & in_bin, axis=(1, 2)).astype(np.float64)
             out[:, k] = np.divide(
                 f_cnt, d_cnt, out=np.zeros(n, dtype=np.float64), where=d_cnt > 0
             ).astype(np.float32)
 
-        total_fail = fail_m.sum(axis=(1, 2)).astype(np.float64)
-        edge_fail = (fail_m & (r_hat >= 0.80)).sum(axis=(1, 2)).astype(np.float64)
-        center_fail = (fail_m & (r_hat <= 0.35)).sum(axis=(1, 2)).astype(np.float64)
-        donut_fail = (
-            (fail_m & (r_hat >= 0.40) & (r_hat <= 0.70)).sum(axis=(1, 2)).astype(np.float64)
-        )
+        total_fail = np.count_nonzero(fail_m, axis=(1, 2)).astype(np.float64)
+        edge_fail = np.count_nonzero(fail_m & (r_hat >= 0.80), axis=(1, 2)).astype(np.float64)
+        center_fail = np.count_nonzero(fail_m & (r_hat <= 0.35), axis=(1, 2)).astype(np.float64)
+        donut_fail = np.count_nonzero(
+            fail_m & (r_hat >= 0.40) & (r_hat <= 0.70), axis=(1, 2)
+        ).astype(np.float64)
 
         cols: dict[str, npt.NDArray[np.float32]] = {
             f"rad_d{k}": out[:, k] for k in range(N_RADIAL_BINS)
@@ -215,8 +219,8 @@ class AngularHistogramExtractor:
         out = np.zeros((n, N_ANGULAR_SECTORS), dtype=np.float32)
         for m in range(N_ANGULAR_SECTORS):
             in_sec = sec_idx[None, :, :] == m
-            d_cnt = (die_m & in_sec).sum(axis=(1, 2)).astype(np.float64)
-            f_cnt = (fail_m & in_sec).sum(axis=(1, 2)).astype(np.float64)
+            d_cnt = np.count_nonzero(die_m & in_sec, axis=(1, 2)).astype(np.float64)
+            f_cnt = np.count_nonzero(fail_m & in_sec, axis=(1, 2)).astype(np.float64)
             out[:, m] = np.divide(
                 f_cnt, d_cnt, out=np.zeros(n, dtype=np.float64), where=d_cnt > 0
             ).astype(np.float32)
@@ -239,34 +243,36 @@ class LinenessExtractor:
         n = int(maps.shape[0])
         h, w = int(maps.shape[2]), int(maps.shape[3])
         yy, xx = np.mgrid[0:h, 0:w]
-        x_grid = (xx.astype(np.float64) - (w - 1) / 2.0)[None, :, :]
-        y_grid = ((h - 1) / 2.0 - yy.astype(np.float64))[None, :, :]
+        x_grid = (xx.astype(np.float32) - (w - 1) / 2.0)[None, :, :]
+        y_grid = ((h - 1) / 2.0 - yy.astype(np.float32))[None, :, :]
 
         fail_m = maps[:, 1] > 0
         die_m = (maps[:, 0] > 0) | fail_m
-        cnt = fail_m.sum(axis=(1, 2)).astype(np.float64)
+        cnt = np.count_nonzero(fail_m, axis=(1, 2)).astype(np.float64)
         valid = cnt >= 3.0
 
         # Vectorised 2x2 covariance eigenvalues across all N wafers (no Python loop!)
-        f_float = fail_m.astype(np.float64)
+        # float32 grids + einsum keep per-worker peak memory low on 16-worker
+        # ProcessPoolExecutor runs against the full 2.1 GB WM-811K memmap.
+        f_float = fail_m.astype(np.float32)
         mean_x = np.divide(
-            (f_float * x_grid).sum(axis=(1, 2)),
+            (f_float * x_grid).sum(axis=(1, 2), dtype=np.float64),
             cnt,
             out=np.zeros(n, dtype=np.float64),
             where=valid,
         )
         mean_y = np.divide(
-            (f_float * y_grid).sum(axis=(1, 2)),
+            (f_float * y_grid).sum(axis=(1, 2), dtype=np.float64),
             cnt,
             out=np.zeros(n, dtype=np.float64),
             where=valid,
         )
-        dx = (x_grid - mean_x[:, None, None]) * f_float
-        dy = (y_grid - mean_y[:, None, None]) * f_float
+        dx = (x_grid - mean_x[:, None, None].astype(np.float32)) * f_float
+        dy = (y_grid - mean_y[:, None, None].astype(np.float32)) * f_float
         denom = np.maximum(cnt - 1.0, 1.0)
-        cxx = (dx * dx).sum(axis=(1, 2)) / denom
-        cyy = (dy * dy).sum(axis=(1, 2)) / denom
-        cxy = (dx * dy).sum(axis=(1, 2)) / denom
+        cxx = np.einsum("ijk,ijk->i", dx, dx, dtype=np.float64) / denom
+        cyy = np.einsum("ijk,ijk->i", dy, dy, dtype=np.float64) / denom
+        cxy = np.einsum("ijk,ijk->i", dx, dy, dtype=np.float64) / denom
 
         trace = cxx + cyy
         disc = np.sqrt(np.maximum((cxx - cyy) ** 2 + 4.0 * cxy * cxy, 0.0))
@@ -279,7 +285,7 @@ class LinenessExtractor:
             out=np.zeros(n, dtype=np.float64),
             where=valid & (lam_sum > 1e-12),
         )
-        die_cnt = die_m.sum(axis=(1, 2)).astype(np.float64)
+        die_cnt = np.count_nonzero(die_m, axis=(1, 2)).astype(np.float64)
         fail_dens = np.divide(cnt, die_cnt, out=np.zeros(n, dtype=np.float64), where=die_cnt > 0)
         return pd.DataFrame(
             {

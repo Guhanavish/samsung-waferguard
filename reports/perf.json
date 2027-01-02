@@ -1,0 +1,16 @@
+{
+  "concurrency": 10,
+  "model_version": "wafernet-polar-v1",
+  "vision_single_p50_ms": 8.43,
+  "vision_single_p95_ms": 9.74,
+  "vision_batch_256_s": 0.237,
+  "cohort_p50_ms": 11.87,
+  "cohort_p95_ms": 13.35,
+  "investigation_p50_s": 3.211,
+  "investigation_p95_s": 3.355,
+  "polar_single_proc_s": 0.369,
+  "polar_multi_proc_s": 0.17,
+  "polar_wafers_benchmarked": 320,
+  "memmap_stream_peak_mb": 15.78,
+  "memmap_stream_wafers": 320
+}

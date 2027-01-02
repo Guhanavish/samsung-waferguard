@@ -7,8 +7,8 @@
 | :--- | :---: | :---: |
 | Wafers / Lots processed | Lot-disjoint + zero-day | 172,950 wafers / 10,762 lots |
 | DataFrame Memory Reduction | >= 60% | 69.77% (104.474 -> 31.579 MB) |
-| Telemetry Feature Runtime | < 180 s | 8.49 s |
-| Polar Extraction Runtime (ProcessPool) | < 120 s | 112.66 s |
+| Telemetry Feature Runtime | < 180 s | 7.96 s |
+| Polar Extraction Runtime (ProcessPool) | < 120 s | 55.6 s |
 | Clock-Skew Estimation MAE | <= 10.0 s | 4.56 s |
 | `merge_asof` Alignment (tolerance=30s) | Logged, zero silent drops | matched=118382, outside_tol=0 |
 | Fusion Sensor Summary Dim | 48-D per wafer | 48-D |

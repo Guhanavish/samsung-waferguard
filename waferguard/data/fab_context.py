@@ -142,7 +142,9 @@ def build_fab_context(
 
     # Per-tool clock skew up to +-90 seconds (PRD Section 4.4 & 5.6)
     all_chambers = [c for pool in CHAMBER_POOLS.values() for c in pool]
-    true_clock_offsets_s: dict[str, int] = {ch: int(rng.integers(-90, 91)) for ch in all_chambers}
+    true_clock_offsets_s: dict[str, int] = {
+        ch: int(rng.integers(-90, 91)) for ch in all_chambers
+    }
 
     # Assign chambers vectorised per step
     lot_id_arr = lot_agg["lot_id"].astype(str).to_numpy()
@@ -235,7 +237,11 @@ def build_fab_context(
     sec_ns = 1_000_000_000
     mid_ns = (in_ns + out_ns) // 2
 
-    process_chambers = [ch for mod in ("ETCH", "CVD", "LITHO", "CMP") for ch in CHAMBER_POOLS[mod]]
+    process_chambers = [
+        ch
+        for mod in ("ETCH", "CVD", "LITHO", "CMP")
+        for ch in CHAMBER_POOLS[mod]
+    ]
 
     pm_rows: list[dict[str, Any]] = []
     tel_frames: list[pd.DataFrame] = []
@@ -378,9 +384,8 @@ def build_fab_context(
     # Downcast & measure memory savings (PRD Week 1 Gate: >= 60% savings)
     raw_combined = pd.concat(
         [
-            lots_df.astype(
-                {"lot_id": "object", "product": "object", "dominant_pattern": "object"}
-            ).assign(
+            lots_df.astype({"lot_id": "object", "product": "object", "dominant_pattern": "object"})
+            .assign(
                 n_wafers=lots_df["n_wafers"].astype(np.int64),
                 lot_yield=lots_df["lot_yield"].astype(np.float64),
             ),
@@ -438,7 +443,9 @@ def build_fab_context(
             idx = int(defect_indices[case_num % len(defect_indices)])
             lid = str(lot_id_arr[idx])
             lot_wids = (
-                index_df.loc[index_df["lot_id"].astype(str) == lid, "wafer_id"].astype(str).tolist()
+                index_df.loc[index_df["lot_id"].astype(str) == lid, "wafer_id"]
+                .astype(str)
+                .tolist()
             )
             insp_chamber = str(step_chambers[idx, -2])
             investigations.append(
