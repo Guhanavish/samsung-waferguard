@@ -24,4 +24,6 @@ artifacts/models/*
 artifacts/index/*
 !artifacts/index/.gitkeep
 artifacts/audit/*.jsonl
+*.pt
+*.npz
 .ipynb_checkpoints/

@@ -1,0 +1,8 @@
+{
+  "in_channels": 3,
+  "num_classes": 7,
+  "sensor_dim": 48,
+  "use_attention": true,
+  "use_sensor_fusion": true,
+  "dropout": 0.2
+}

@@ -1,0 +1,21 @@
+{
+  "promoted_version": "v1",
+  "promoted_at": "2027-01-02T18:19:58.977865+00:00",
+  "metrics_summary": {
+    "selected_run": "wafernet_no_aug",
+    "macro_f1": 0.8269,
+    "cwr": 0.8428,
+    "scratch_recall": 0.6554,
+    "donut_recall": 0.9195,
+    "zero_day_auroc": 0.9852,
+    "auroc_mse": 0.9668,
+    "auroc_mahalanobis": 0.9974,
+    "false_alarm_rate": 0.0246,
+    "novelty_far_on_none": 0.0021,
+    "severity_mae": 0.2459,
+    "gradcam_localization": 0.7143,
+    "gradcam_checked": 7,
+    "baseline_macro_f1": 0.6817,
+    "elapsed_seconds": 9897.26
+  }
+}
